@@ -232,9 +232,9 @@ const Stamp: React.FC<{ t: number; start: number; pct: string; size?: number; sm
 
 // price counter rolls down from the old price, pops on settle
 const Counter: React.FC<{ t: number; start: number; from: number; to: number; style?: React.CSSProperties }> = ({ t, start, from, to, style }) => {
-  const p = seg(t, start, start + 20, outQuart);
+  const p = seg(t, start, start + 13, outQuart);
   const show = seg(t, start - 2, start + 4);
-  const pop = seg(t, start + 18, start + 28);
+  const pop = seg(t, start + 12, start + 22);
   const sc = 1 + Math.sin(pop * Math.PI) * 0.06;
   return (
     <div style={{ ...style, opacity: show, transform: `scale(${sc})`, transformOrigin: 'left center', fontVariantNumeric: 'tabular-nums' }}>
@@ -377,22 +377,22 @@ const ProductCard: React.FC<{ i: number; t: number }> = ({ i, t }) => {
         <Stamp t={t} start={r + 12} pct={d.pct} size={210} />
       </div>
       <div style={{ position: 'absolute', left: 64, right: 64, top: 1150 }}>
-        <div style={{ position: 'relative', display: 'inline-block', fontSize: 38, fontWeight: 600, color: C.dim, opacity: seg(t, r + 8, r + 14) }}>
+        <div style={{ position: 'relative', display: 'inline-block', fontSize: 38, fontWeight: 600, color: C.dim, opacity: seg(t, r + 4, r + 10) }}>
           de {brl(d.from)}
           <div
             style={{
               position: 'absolute', left: -4, top: '52%', height: 4, background: C.lime, borderRadius: 2,
-              width: `calc(${seg(t, r + 14, r + 22, outCubic) * 100}% + 8px)`,
+              width: `calc(${seg(t, r + 9, r + 16, outCubic) * 100}% + 8px)`,
             }}
           />
         </div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginTop: 2, whiteSpace: 'nowrap' }}>
-          <Counter t={t} start={r + 14} from={d.from} to={d.to} style={{ fontSize: 116, fontWeight: 900, letterSpacing: -4, whiteSpace: 'nowrap' }} />
-          <div style={{ fontSize: 36, fontWeight: 800, color: C.lime, opacity: seg(t, r + 30, r + 36) }}>no Pix</div>
+          <Counter t={t} start={r + 9} from={d.from} to={d.to} style={{ fontSize: 116, fontWeight: 900, letterSpacing: -4, whiteSpace: 'nowrap' }} />
+          <div style={{ fontSize: 36, fontWeight: 800, color: C.lime, opacity: seg(t, r + 20, r + 26) }}>no Pix</div>
         </div>
         <div style={{ display: 'flex', gap: 14, marginTop: 26 }}>
           {d.chips.map((c, k) => {
-            const p = seg(t, r + 22 + k * 4, r + 36 + k * 4, outCubic);
+            const p = seg(t, r + 16 + k * 4, r + 30 + k * 4, outCubic);
             return (
               <div
                 key={k}
@@ -573,6 +573,7 @@ const camShift = (t0: number, t1: number) => {
 };
 
 // ── sound: declarative cue sheet, pinned to frames ──
+const SFX_GAIN = 0.65; // keep SFX under the music bed
 const SFX: { from: number; src: string; volume: number }[] = [
   { from: 4, src: 'hit-fast-exciting.mp3', volume: 0.35 }, // ÚLTIMO slams in
   { from: 17, src: 'sweep-short.mp3', volume: 0.45 }, // lime bar wipes behind DIA.
@@ -595,12 +596,12 @@ export const BlackWinnek3D: React.FC<{ bgm?: boolean }> = ({ bgm = true }) => {
       {bgm && (
         <Audio
           src={staticFile('audio/bgm.mp3')}
-          volume={(f) => interpolate(f, [0, 8, DURATION - 40, DURATION], [0, 0.36, 0.36, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}
+          volume={(f) => interpolate(f, [0, 8, DURATION - 40, DURATION], [0, 0.62, 0.62, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}
         />
       )}
       {SFX.map((s, k) => (
         <Sequence key={k} from={Math.max(0, s.from)} layout="none">
-          <Audio src={staticFile(`audio/${s.src}`)} volume={s.volume} />
+          <Audio src={staticFile(`audio/${s.src}`)} volume={s.volume * SFX_GAIN} />
         </Sequence>
       ))}
     </>
