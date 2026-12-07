@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Danielle Barbosa</title>
+<meta name="claude:search" content="Portfólio de uma fotógrafa e storymaker com três áreas: aftermovies em vídeo, coberturas de stories que abrem como no Instagram, com barras de progresso e toque para avançar, e álbuns de fotografia em catálogo interativo com setas e miniaturas. Visual editorial em off-white e preto, com título grande e nome em letra cursiva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+/* VOICE: editorial, elegant, confident; a photographer's book, not a template.
+   IDEA: the portfolio behaves like the work itself: stories open like Instagram, albums like a printed catalogue.
+   PICTURE: her own camera portrait under a giant PORTFÓLIO with the name written over it in script.
+   COLOUR and TYPE: warm off-white + ink black, one Instagram-ring gradient only on story circles; Archivo wide 900 + Pinyon Script + Inter.
+   LAYOUT: centred cover, three "folders" index, then Vídeo / Storymaker / Fotografia bands, contact polaroid. */
+:root{color-scheme:light dark;--bg:light-dark(#efede9,#111110);--card:light-dark(#fff,#1c1b1a);--ink:light-dark(#121212,#f1eee9);--mute:light-dark(#6c6a66,#a19d97);--line:light-dark(#dcd8d1,#2e2c2a);--chip:light-dark(#e4e1db,#262523);--ring:linear-gradient(45deg,#f9ce34,#ee2a7b 55%,#6228d7)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(48px,7vw,104px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.disp{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:900;line-height:.95;letter-spacing:-.01em;text-transform:uppercase;margin:0}
+.script{font-family:"Pinyon Script",cursive;font-weight:400;text-transform:none;letter-spacing:0}
+h2.disp{font-size:clamp(34px,6vw,64px);text-wrap:balance}
+.lead{color:var(--mute);max-width:60ch;margin:14px 0 0}
+.demo{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:8px 16px}
+/* nav */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-family:"Pinyon Script",cursive;font-size:28px;text-decoration:none;line-height:1;margin-right:auto}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:14px}
+.top nav a{text-decoration:none;color:var(--mute)}.top nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;font-size:15px;border:0}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+/* hero */
+.hero{text-align:center;padding-top:clamp(36px,6vw,72px);padding-bottom:0}
+.hero h1{font-size:clamp(62px,15.5vw,212px)}
+.hero .name{display:block;font-size:clamp(44px,9vw,120px);margin-top:-.42em;position:relative}
+.year{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:2px 14px;font-size:13px;font-weight:600;margin-top:14px}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:end;margin-top:clamp(28px,4vw,48px);text-align:left}
+.cover figure{margin:0;border-radius:22px 22px 0 0;overflow:hidden;aspect-ratio:4/5;background:var(--chip)}
+.cover figure img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.cover .side{padding-bottom:clamp(20px,3vw,40px)}
+.cover .side h3{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:22px;margin:0 0 6px}
+.cover p{margin:0 0 16px;color:var(--mute)}
+.stat b{display:block;font-family:Archivo,sans-serif;font-stretch:118%;font-weight:900;font-size:clamp(34px,4vw,48px);line-height:1}
+.stat span{color:var(--mute);font-size:14px}
+.stat+.stat{margin-top:18px}
+/* sobre */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start;border-top:1px solid var(--line);padding-top:clamp(36px,5vw,64px)}
+.about p{margin:0 0 14px;max-width:62ch}
+.verse{margin:20px 0 0;padding:18px 20px;background:var(--card);border-radius:16px;font-size:15px;color:var(--mute)}
+.verse cite{display:block;margin-top:6px;font-style:normal;font-weight:600;color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{background:var(--chip);border-radius:999px;padding:6px 14px;font-size:14px}
+/* folders */
+.folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:clamp(32px,4vw,48px)}
+.folder{position:relative;display:block;text-decoration:none;background:var(--card);border-radius:4px 18px 18px 18px;padding:22px;min-height:170px;transition:transform .25s}
+.folder::before{content:"";position:absolute;left:0;top:-14px;width:42%;height:16px;background:var(--card);border-radius:12px 12px 0 0}
+.folder:hover{transform:translateY(-4px)}
+.folder b{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:clamp(20px,2.4vw,28px);display:block;margin-top:34px}
+.folder span{color:var(--mute);font-size:14px}
+.folder i{position:absolute;right:20px;top:20px;font-style:normal;font-size:13px;color:var(--mute)}
+/* section heads */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(24px,3vw,40px)}
+.head .script{font-size:clamp(28px,4vw,44px);display:block;margin-top:-.3em;margin-left:.2em}
+/* videos */
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);align-items:start}
+.vcard{position:relative;border:0;padding:0;background:none;text-align:left;width:100%}
+.vcard .thumb{position:relative;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:9/16}
+.vcard.h .thumb{aspect-ratio:16/9}
+.vcard img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.vcard:hover img{transform:scale(1.04)}
+.play{position:absolute;inset:auto auto 16px 16px;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center}
+.play::after{content:"";border-left:16px solid #111;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.meta{padding:12px 4px 0}
+.meta b{display:block;font-weight:600}
+.meta span{color:var(--mute);font-size:14px}
+.badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;padding:3px 10px;border-radius:999px}
+/* stories */
+.rings{display:flex;gap:clamp(14px,2vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:thin}
+.ring{flex:none;width:clamp(92px,11vw,128px);scroll-snap-align:start;background:none;border:0;padding:0;text-align:center}
+.ring .c{aspect-ratio:1;border-radius:50%;padding:3px;background:var(--ring)}
+.ring.seen .c{background:var(--line)}
+.ring .c img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid var(--bg)}
+.ring b{display:block;font-size:14px;font-weight:600;margin-top:8px;line-height:1.25}
+.ring span{display:block;font-size:12.5px;color:var(--mute);line-height:1.3}
+.sm-feat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:clamp(28px,4vw,48px);background:var(--card);border-radius:24px;padding:clamp(20px,3vw,40px)}
+.phone{justify-self:center;width:min(260px,70vw);aspect-ratio:9/19;border-radius:38px;background:#0b0b0b;padding:10px;box-shadow:0 30px 60px -30px rgba(0,0,0,.5)}
+.phone button{display:block;width:100%;height:100%;border:0;padding:0;border-radius:30px;overflow:hidden;position:relative;background:#222}
+.phone img{width:100%;height:100%;object-fit:cover}
+.phone .pbars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:3px}
+.phone .pbars i{flex:1;height:2.5px;border-radius:2px;background:rgba(255,255,255,.45)}
+.phone .pbars i:first-child{background:#fff}
+.phone em{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-style:normal;font-weight:600;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.list{margin:18px 0 22px;padding:0;list-style:none}
+.list li{padding:10px 0;border-top:1px solid var(--line)}
+.list b{font-weight:600}
+/* albums */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:clamp(14px,2vw,24px)}
+.album{border:0;padding:0;background:none;text-align:left}
+.stack{position:relative;aspect-ratio:4/5;margin:10px 10px 0 0}
+.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;transition:transform .35s}
+.stack img:nth-child(2){transform:rotate(3deg) translate(8px,-6px);filter:brightness(.8)}
+.stack img:nth-child(1){z-index:1}
+.album:hover .stack img:nth-child(1){transform:translate(-4px,4px)}
+.album .n{position:absolute;z-index:2;right:12px;bottom:12px;background:rgba(0,0,0,.6);color:#fff;font-size:12.5px;padding:3px 10px;border-radius:999px}
+/* contact */
+.contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.polaroid{background:#fff;padding:14px 14px 56px;border-radius:4px;transform:rotate(-4deg);box-shadow:0 24px 50px -24px rgba(0,0,0,.45);max-width:340px;justify-self:center;position:relative}
+.polaroid img{aspect-ratio:1;object-fit:cover;width:100%}
+.polaroid span{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-family:"Pinyon Script",cursive;font-size:28px;color:#222}
+.contact h2{font-size:clamp(40px,7vw,84px)}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13px;color:var(--mute);text-align:center}
+/* overlays */
+.ov{position:fixed;inset:0;z-index:50;background:#0a0a0a;display:none;color:#fff}
+.ov.on{display:flex}
+.x{position:absolute;top:12px;right:12px;z-index:5;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:#fff;font-size:22px;line-height:1}
+.arrow{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;flex:none}
+.arrow:disabled{opacity:.25;cursor:default}
+/* story viewer */
+#sv{align-items:center;justify-content:center;gap:24px}
+.sframe{position:relative;height:min(92vh,calc(92vw*16/9));aspect-ratio:9/16;border-radius:16px;overflow:hidden;background:#000;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.smedia,.smedia img,.smedia video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sbars{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:4px;z-index:3}
+.sbars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+.sbars i b{display:block;height:100%;width:0;background:#fff}
+.shead{position:absolute;top:22px;left:12px;right:60px;display:flex;align-items:center;gap:10px;z-index:3;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.shead img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+.shead b{display:block;font-size:14px;line-height:1.2}
+.shead span{display:block;font-size:12.5px;opacity:.85;line-height:1.2}
+.sframe::after{content:"";position:absolute;inset:0 0 auto;height:110px;background:linear-gradient(rgba(0,0,0,.45),transparent);z-index:2;pointer-events:none}
+.sx{top:20px;right:8px;background:transparent}
+.zone{position:absolute;top:0;bottom:0;z-index:2;border:0;background:transparent;padding:0}
+.zone.l{left:0;width:35%}.zone.r{right:0;width:65%}
+.mute{position:absolute;right:12px;bottom:14px;z-index:4;min-height:36px;padding:0 14px;border-radius:999px;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:13px;display:none}
+.send{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;padding:28px;background:rgba(10,10,10,.82);backdrop-filter:blur(8px)}
+.send.on{display:flex}
+.send small{opacity:.7}
+.send h4{font-family:Archivo,sans-serif;font-stretch:118%;font-weight:900;text-transform:uppercase;font-size:26px;line-height:1;margin:4px 0}
+.send .btn{background:#fff;color:#111}
+.send .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+/* album viewer */
+#av{flex-direction:column}
+.avhead{display:flex;align-items:center;gap:14px;padding:14px 70px 10px 20px}
+.avhead b{font-size:16px}.avhead span{opacity:.7;font-size:14px}
+.avhead .cnt{margin-left:auto;font-variant-numeric:tabular-nums;opacity:.8;font-size:14px;white-space:nowrap}
+.avbody{flex:1;display:flex;align-items:center;gap:12px;padding:0 12px;min-height:0}
+.track{flex:1;height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:6px}
+.track img{max-height:100%;max-width:100%;object-fit:contain;border-radius:6px}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 20px 18px;justify-content:safe center}
+.thumbs button{flex:none;width:64px;height:64px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;opacity:.5;background:#222}
+.thumbs button.on{border-color:#fff;opacity:1}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+/* video viewer */
+#vv{align-items:center;justify-content:center;padding:60px 16px 16px}
+#vv video{max-width:min(100%,1100px);max-height:86vh;border-radius:12px;background:#000}
+@media(max-width:860px){
+ .cover{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cover figure{grid-column:1/-1;order:-1;aspect-ratio:4/3;border-radius:22px}
+ .about,.sm-feat,.contact{grid-template-columns:minmax(0,1fr)}
+ .vgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.vcard.h{grid-column:1/-1;order:-1}
+}
+@media(max-width:600px){
+ .top nav{display:none}
+ .folders{grid-template-columns:minmax(0,1fr)}.folder{min-height:120px}.folder b{margin-top:14px}
+ .cover{grid-template-columns:minmax(0,1fr)}
+ #sv .arrow,#av .arrow{display:none}
+ .sframe{height:100%;width:100%;aspect-ratio:auto;border-radius:0}
+ #sv{padding:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo">Versão de demonstração: fotos e vídeos provisórios, tirados do portfólio atual. Os materiais de cada cliente entram aqui.</div>
+
+<header class="top"><div class="wrap">
+ <a class="brand" href="#inicio">Danielle Barbosa</a>
+ <nav><a href="#sobre">Sobre</a><a href="#video">Vídeo</a><a href="#storymaker">Storymaker</a><a href="#fotografia">Fotografia</a><a href="#contato">Contato</a></nav>
+ <a class="btn" href="https://wa.me/5511974336079" target="_blank" rel="noopener">Pedir orçamento</a>
+</div></header>
+
+<main>
+<section class="band hero" id="inicio"><div class="wrap">
+ <h1 class="disp">Portfólio<span class="name script">Danielle Barbosa</span></h1>
+ <span class="year">2026</span>
+ <div class="cover">
+  <div class="side">
+   <h3>Vídeo · Storymaker · Fotografia</h3>
+   <p>Fotógrafa e storymaker. Registro casamentos, eventos corporativos e sociais, e entrego o conteúdo enquanto ele ainda está acontecendo.</p>
+   <a class="btn" href="#storymaker">Ver trabalhos</a>
+  </div>
+  <figure><img src="img/p00.jpg" alt="Danielle fotografando com câmera profissional"></figure>
+  <div class="side">
+   <div class="stat"><b>48</b><span>destaques no perfil</span></div>
+   <div class="stat"><b>500+</b><span>stories em tempo real</span></div>
+   <div class="stat"><b>3</b><span>regiões: Alphaville, Grande SP e interior</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="sobre"><div class="wrap">
+ <div class="about">
+  <div>
+   <h2 class="disp">Sobre mim</h2>
+   <span class="script" style="font-size:clamp(28px,4vw,42px)">quem está por trás da câmera</span>
+   <blockquote class="verse">“Ninguém acende uma lamparina para colocá-la debaixo de um cesto. Pelo contrário, ela é colocada no lugar próprio, e assim ilumina a todos os que estão na casa.”<cite>Mateus 5:15</cite></blockquote>
+  </div>
+  <div>
+   <p>Sou a <b>Danielle Barbosa</b>, fotógrafa, estrategista de conteúdo e storymaker. Atendo Alphaville, Grande São Paulo e interior, incluindo Campinas. Trabalho com eventos corporativos e sociais, de casamentos e celebrações a congressos, lançamentos e experiências de marca.</p>
+   <p>Meu diferencial é unir o registro fotográfico à cobertura em tempo real: enquanto o evento acontece, os stories já estão no ar. Foi assim em trabalhos para a Gravity Filmes, no Obsessão em Negócios, no evento com Ana Hickmann no Tivoli Mofarrej e em dezenas de celebrações.</p>
+   <div class="tags"><span class="tag">Casamentos</span><span class="tag">Eventos corporativos</span><span class="tag">Eventos sociais</span><span class="tag">Marcas & experiências</span></div>
+  </div>
+ </div>
+ <div class="folders">
+  <a class="folder" href="#video"><i id="fv"></i><b>Vídeo</b><span>Aftermovies dos eventos</span></a>
+  <a class="folder" href="#storymaker"><i id="fs"></i><b>Storymaker</b><span>Coberturas em tempo real</span></a>
+  <a class="folder" href="#fotografia"><i id="ff"></i><b>Fotografia</b><span>Álbuns em catálogo</span></a>
+ </div>
+</div></section>
+
+<section class="band" id="video" style="background:var(--card)"><div class="wrap">
+ <div class="head"><div><h2 class="disp">Vídeo</h2><span class="script">aftermovies</span></div>
+ <p class="lead" style="margin:0;max-width:44ch">O evento inteiro em poucos minutos, editado para postar e guardar. Toque para assistir.</p></div>
+ <div class="vgrid" id="vgrid"></div>
+</div></section>
+
+<section class="band" id="storymaker"><div class="wrap">
+ <div class="head"><div><h2 class="disp">Storymaker</h2><span class="script">seu evento no ar</span></div>
+ <p class="lead" style="margin:0;max-width:44ch">Toque em um cliente para assistir à cobertura como nos stories: toque na direita para avançar, na esquerda para voltar, segure para pausar.</p></div>
+ <div class="rings" id="rings"></div>
+ <div class="sm-feat">
+  <div>
+   <h3 class="disp" style="font-size:clamp(26px,3.4vw,40px)">Cobertura em tempo real</h3>
+   <ul class="list">
+    <li><b>Cobertura completa</b>: do making of à festa.</li>
+    <li><b>Stories em tempo real</b>: quem não pôde ir acompanha de onde estiver.</li>
+    <li><b>Fotografia com câmera profissional</b>: fotos tratadas, prontas para postar e guardar.</li>
+   </ul>
+   <button class="btn" id="playall">Assistir às coberturas</button>
+  </div>
+  <div class="phone"><button id="phonebtn" aria-label="Abrir cobertura"><img id="phoneimg" alt=""><span class="pbars"><i></i><i></i><i></i><i></i></span><em>Toque para assistir</em></button></div>
+ </div>
+</div></section>
+
+<section class="band" id="fotografia" style="background:var(--card)"><div class="wrap">
+ <div class="head"><div><h2 class="disp">Fotografia</h2><span class="script">catálogo</span></div>
+ <div class="chips" id="chips"></div></div>
+ <div class="agrid" id="agrid"></div>
+</div></section>
+
+<section class="band" id="contato"><div class="wrap contact">
+ <div class="polaroid"><img src="img/p00.jpg" alt="Danielle Barbosa" style="object-position:30% 50%"><span>Dani</span></div>
+ <div>
+  <h2 class="disp">Vamos registrar o seu evento?</h2>
+  <p class="lead">Me chama no WhatsApp e conta a data e o tipo de evento. Respondo com disponibilidade e orçamento, sem compromisso.</p>
+  <div class="links">
+   <a class="btn" href="https://wa.me/5511974336079" target="_blank" rel="noopener">WhatsApp · (11) 97433-6079</a>
+   <a class="btn ghost" href="https://www.instagram.com/danibarbosarec/" target="_blank" rel="noopener">@danibarbosarec</a>
+  </div>
+  <p class="lead" style="font-size:14px">Atendimento em Alphaville, Grande São Paulo e interior, incluindo Campinas.</p>
+ </div>
+</div></section>
+</main>
+<footer>Danielle Barbosa · Fotógrafa & Storymaker · 2026</footer>
+
+<div class="ov" id="vv" role="dialog" aria-modal="true" aria-label="Vídeo"><button class="x" data-close aria-label="Fechar">×</button><video id="vvid" controls playsinline></video></div>
+
+<div class="ov" id="sv" role="dialog" aria-modal="true" aria-label="Stories">
+ <button class="arrow" id="sprev" aria-label="Cliente anterior">‹</button>
+ <div class="sframe" id="sframe">
+  <div class="sbars" id="sbars"></div>
+  <div class="shead"><img id="savatar" alt=""><div><b id="sname"></b><span id="splace"></span></div></div>
+  <div class="smedia" id="smedia"></div>
+  <button class="zone l" id="zl" aria-label="Story anterior"></button><button class="zone r" id="zr" aria-label="Próximo story"></button>
+  <button class="mute" id="smute">Ativar som</button>
+  <div class="send" id="send"><small>Fim da cobertura</small><h4 id="ename"></h4><span id="einfo"></span><button class="btn" id="enext"></button><button class="btn ghost" id="eagain">Ver de novo</button></div>
+  <button class="x sx" data-close aria-label="Fechar">×</button>
+ </div>
+ <button class="arrow" id="snext" aria-label="Próximo cliente">›</button>
+</div>
+
+<div class="ov" id="av" role="dialog" aria-modal="true" aria-label="Álbum">
+ <button class="x" data-close aria-label="Fechar">×</button>
+ <div class="avhead"><div><b id="aname"></b> <span id="aplace"></span></div><span class="cnt" id="acnt"></span></div>
+ <div class="avbody"><button class="arrow" id="aprev" aria-label="Foto anterior">‹</button><div class="track" id="track"></div><button class="arrow" id="anext" aria-label="Próxima foto">›</button></div>
+ <div class="thumbs" id="thumbs"></div>
+</div>
+
+<script>
+{
+const P=n=>'img/p'+n+'.jpg', T=n=>'img/t'+n+'.jpg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const VIDEOS=[
+ {name:'Casamento',place:'Exemplo de aftermovie vertical',src:'vid/casamento.mp4',poster:'vid/casamento.jpg',h:false},
+ {name:'Evento corporativo',place:'Exemplo de aftermovie horizontal',src:'vid/corporativo.mp4',poster:'vid/corporativo.jpg',h:true},
+ {name:'Experiência gastronômica',place:'Exemplo de aftermovie para Reels',src:'vid/gastronomia.mp4',poster:'vid/gastronomia.jpg',h:false}
+];
+const STORIES=[
+ {name:'Casa Voss',place:'Experiência gastronômica',cover:'18',frames:['18',{v:'vid/gastronomia.mp4'},'12','14','04']},
+ {name:'Obsessão em Negócios',place:'Com Érico Rocha',cover:'16',frames:['16','03']},
+ {name:'Moreroom Brasil',place:'Com Ana Hickmann · Tivoli Mofarrej, São Paulo',cover:'17',frames:['17','09','01']},
+ {name:'Cristiane & Márcio',place:'Casamento',cover:'19',frames:['19',{v:'vid/casamento.mp4'},'02','07']},
+ {name:'Simone & Luiz',place:'Casamento',cover:'20',frames:['20']},
+ {name:'Pulsen Go',place:'Track & Field · Evento esporte',cover:'21',frames:['21']},
+ {name:'Bluviah',place:'Summer Summit',cover:'13',frames:['13']},
+ {name:'Melita',place:'Storymaker',cover:'22',frames:['22']},
+ {name:'Malu & Bruno Perini',place:'Aniversário',cover:'23',frames:['23']},
+ {name:'Alice & Aurora',place:'Aniversário',cover:'24',frames:['24']},
+ {name:'Entre Reis',place:'Mesa com Reis · Victor Reis',cover:'25',frames:['25']},
+ {name:'Santa Angela',place:'Construtora · Confra',cover:'15',frames:['15']}
+];
+const ALBUMS=[
+ {name:'Casamento Cristiane & Márcio',place:'Cerimônia e detalhes',cat:'Casamentos',photos:['02','07','19','20']},
+ {name:'Ana Hickmann',place:'Tivoli Mofarrej, São Paulo',cat:'Corporativo',photos:['09','01','17']},
+ {name:'Obsessão em Negócios',place:'Palco e plateia',cat:'Corporativo',photos:['03','16']},
+ {name:'Gravity Filmes',place:'Making of, palco e palestrantes',cat:'Corporativo',photos:['06','05']},
+ {name:'Casa Voss',place:'Experiência gastronômica',cat:'Sociais',photos:['04','18','12','14']},
+ {name:'Chá de Mulheres',place:'Santo André',cat:'Sociais',photos:['08']},
+ {name:'Caymon',place:'Ensaio de marca',cat:'Marcas',photos:['10']},
+ {name:'Winnek',place:'Evento de marca',cat:'Marcas',photos:['11','21']}
+];
+
+const $=id=>document.getElementById(id);
+$('fv').textContent=VIDEOS.length+' vídeos';$('fs').textContent=STORIES.length+' coberturas';$('ff').textContent=ALBUMS.length+' álbuns';
+
+/* overlays */
+let openOv=null;
+function show(id){openOv=$(id);openOv.classList.add('on');document.body.style.overflow='hidden';const x=openOv.querySelector('[data-close]');x&&x.focus({preventScroll:true})}
+function hide(){if(!openOv)return;openOv.classList.remove('on');document.body.style.overflow='';if(openOv.id==='vv'){$('vvid').pause();$('vvid').removeAttribute('src');$('vvid').load()}if(openOv.id==='sv')stopStory();openOv=null}
+document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();hide()}));
+document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o)hide()}));
+
+/* videos */
+$('vgrid').innerHTML=VIDEOS.map((v,i)=>`<button class="vcard${v.h?' h':''}" data-v="${i}"><div class="thumb"><img src="${esc(v.poster)}" alt="" loading="lazy"><span class="badge">Exemplo</span><span class="play"></span></div><div class="meta"><b>${esc(v.name)}</b><span>${esc(v.place)}</span></div></button>`).join('');
+$('vgrid').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=VIDEOS[+b.dataset.v];const el=$('vvid');el.src=v.src;el.poster=v.poster;show('vv');el.play().catch(()=>{})});
+
+/* stories */
+const seen=new Set();
+function drawRings(){$('rings').innerHTML=STORIES.map((s,i)=>`<button class="ring${seen.has(i)?' seen':''}" data-s="${i}"><div class="c"><img src="${T(s.cover)}" alt="" loading="lazy"></div><b>${esc(s.name)}</b><span>${esc(s.place)}</span></button>`).join('')}
+drawRings();
+$('phoneimg').src=P(STORIES[0].cover);
+$('rings').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)openStory(+b.dataset.s)});
+$('phonebtn').addEventListener('click',()=>openStory(0));$('playall').addEventListener('click',()=>openStory(0));
+
+const DUR=5000;let ci=0,fi=0,t0=0,elapsed=0,paused=false,raf=0,vid=null,muted=true;
+function openStory(i){show('sv');loadCov(i)}
+function loadCov(i){ci=(i+STORIES.length)%STORIES.length;fi=0;const s=STORIES[ci];
+ $('savatar').src=T(s.cover);$('sname').textContent=s.name;$('splace').textContent=s.place;
+ $('sbars').innerHTML=s.frames.map(()=>'<i><b></b></i>').join('');$('send').classList.remove('on');
+ $('sprev').disabled=false;$('snext').disabled=false;loadFrame()}
+function loadFrame(){cancelAnimationFrame(raf);const f=STORIES[ci].frames[fi],m=$('smedia');vid=null;
+ [...$('sbars').children].forEach((b,k)=>b.firstChild.style.width=k<fi?'100%':'0');
+ if(typeof f==='object'){m.innerHTML='';vid=document.createElement('video');vid.src=f.v;vid.muted=muted;vid.playsInline=true;vid.setAttribute('playsinline','');vid.addEventListener('ended',next);m.appendChild(vid);vid.play().catch(()=>{});$('smute').style.display='block'}
+ else{m.innerHTML=`<img src="${P(f)}" alt="">`;$('smute').style.display='none'}
+ elapsed=0;t0=performance.now();paused=false;raf=requestAnimationFrame(tick)}
+function tick(now){const bar=$('sbars').children[fi];if(!bar)return;let p;
+ if(vid){p=vid.duration?vid.currentTime/vid.duration:0}
+ else{const e=paused?elapsed:elapsed+(now-t0);p=e/DUR;if(p>=1){next();return}}
+ bar.firstChild.style.width=Math.min(100,p*100)+'%';raf=requestAnimationFrame(tick)}
+function pause(){if(paused)return;paused=true;elapsed+=performance.now()-t0;vid&&vid.pause()}
+function resume(){if(!paused)return;paused=false;t0=performance.now();vid&&vid.play().catch(()=>{})}
+function next(){const s=STORIES[ci];if(fi<s.frames.length-1){fi++;loadFrame()}else endCard()}
+function prev(){if(fi>0){fi--;loadFrame()}else if(ci>0)loadCov(ci-1);else loadFrame()}
+function endCard(){cancelAnimationFrame(raf);vid&&vid.pause();seen.add(ci);drawRings();const s=STORIES[ci],n=s.frames.length;
+ $('sbars').querySelectorAll('b').forEach(b=>b.style.width='100%');
+ $('ename').textContent=s.name;$('einfo').textContent=n+(n>1?' stories':' story')+' · '+s.place;
+ $('enext').textContent='Próximo: '+STORIES[(ci+1)%STORIES.length].name;$('send').classList.add('on')}
+function stopStory(){cancelAnimationFrame(raf);if(vid){vid.pause();vid=null}$('smedia').innerHTML='';seen.add(ci);drawRings()}
+$('enext').addEventListener('click',()=>loadCov(ci+1));$('eagain').addEventListener('click',()=>loadCov(ci));
+$('sprev').addEventListener('click',()=>loadCov(ci-1));$('snext').addEventListener('click',()=>loadCov(ci+1));
+$('smute').addEventListener('click',e=>{e.stopPropagation();muted=!muted;if(vid)vid.muted=muted;$('smute').textContent=muted?'Ativar som':'Silenciar'});
+let downAt=0;
+['zl','zr'].forEach(id=>{const z=$(id);
+ z.addEventListener('pointerdown',()=>{downAt=performance.now();pause()});
+ z.addEventListener('pointerup',()=>{const held=performance.now()-downAt;resume();if(held<260)(id==='zl'?prev:next)()});
+ z.addEventListener('pointerleave',resume);
+ z.addEventListener('contextmenu',e=>e.preventDefault());
+ z.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();(id==='zl'?prev:next)()}});
+});
+
+/* albums */
+const cats=['Todos',...new Set(ALBUMS.map(a=>a.cat))];let cat='Todos';
+function drawAlbums(){$('chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+ $('agrid').innerHTML=ALBUMS.map((a,i)=>(cat==='Todos'||a.cat===cat)?`<button class="album" data-a="${i}"><div class="stack"><img src="${T(a.photos[0])}" alt="">${a.photos[1]?`<img src="${T(a.photos[1])}" alt="">`:''}<span class="n">${a.photos.length} ${a.photos.length>1?'fotos':'foto'}</span></div><div class="meta"><b>${esc(a.name)}</b><span>${esc(a.cat)} · ${esc(a.place)}</span></div></button>`:'').join('')}
+drawAlbums();
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawAlbums()}});
+let ai=0,an=0;
+$('agrid').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=ALBUMS[+b.dataset.a];an=a.photos.length;
+ $('aname').textContent=a.name;$('aplace').textContent=a.place;
+ $('track').innerHTML=a.photos.map(p=>`<figure><img src="${P(p)}" alt=""></figure>`).join('');
+ $('thumbs').innerHTML=a.photos.map((p,k)=>`<button data-k="${k}" aria-label="Foto ${k+1}"><img src="${T(p)}" alt=""></button>`).join('');
+ show('av');$('track').scrollLeft=0;setA(0)});
+function setA(k){ai=k;$('acnt').textContent=(k+1)+' / '+an;$('aprev').disabled=k===0;$('anext').disabled=k===an-1;
+ [...$('thumbs').children].forEach((b,j)=>b.classList.toggle('on',j===k))}
+function goA(k){k=Math.max(0,Math.min(an-1,k));const f=$('track').children[k];f&&$('track').scrollTo({left:f.offsetLeft-$('track').offsetLeft,behavior:'smooth'});setA(k)}
+$('aprev').addEventListener('click',()=>goA(ai-1));$('anext').addEventListener('click',()=>goA(ai+1));
+$('thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)goA(+b.dataset.k)});
+let st;$('track').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const t=$('track');setA(Math.round(t.scrollLeft/t.clientWidth))},80)});
+
+/* keys */
+document.addEventListener('keydown',e=>{if(!openOv)return;
+ if(e.key==='Escape')hide();
+ else if(openOv.id==='sv'){if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()}
+ else if(openOv.id==='av'){if(e.key==='ArrowRight')goA(ai+1);if(e.key==='ArrowLeft')goA(ai-1)}});
+}
+</script>
+</body>
+</html>
