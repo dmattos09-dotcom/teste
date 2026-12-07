@@ -41,7 +41,7 @@ h2.disp{font-size:clamp(34px,6vw,64px);text-wrap:balance}
 .hero h1{font-size:clamp(30px,11.6vw,172px)}
 .hero .name{display:block;font-size:clamp(44px,9vw,120px);margin-top:-.42em;position:relative}
 .year{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:2px 14px;font-size:13px;font-weight:600;margin-top:14px}
-.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:end;margin-top:clamp(28px,4vw,48px);text-align:left}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);max-width:980px;margin-inline:auto;gap:clamp(24px,5vw,64px);align-items:center;margin-top:clamp(28px,4vw,48px);text-align:left}
 .cover figure{margin:0;border-radius:22px 22px 0 0;overflow:hidden;aspect-ratio:4/5;background:var(--chip)}
 .cover figure img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
 .cover .side{padding-bottom:clamp(20px,3vw,40px)}
@@ -171,7 +171,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
 #vv video{max-width:min(100%,1100px);max-height:86vh;border-radius:12px;background:#000;box-shadow:0 30px 70px -30px rgba(0,0,0,.45)}
 #vv .vcap{position:absolute;left:20px;top:18px;font-size:15px}#vv .vcap span{color:var(--mute)}
 @media(max-width:860px){
- .cover{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cover figure{grid-column:1/-1;order:-1;aspect-ratio:4/3;border-radius:22px}
+ .cover{grid-template-columns:minmax(0,1fr)}.cover figure{grid-column:1/-1;order:-1;aspect-ratio:4/3;border-radius:22px}
  .about,.sm-feat,.contact{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:600px){
@@ -205,11 +205,6 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
    <a class="btn" href="#storymaker">Ver trabalhos</a>
   </div>
   <figure><img src="img/p00.jpg" alt="Danielle fotografando com câmera profissional"></figure>
-  <div class="side">
-   <div class="stat"><b id="nclients">15</b><span>clientes neste portfólio</span></div>
-   <div class="stat"><b id="nphotos">600</b><span>fotos selecionadas</span></div>
-   <div class="stat"><b>3</b><span>regiões: Alphaville, Grande SP e interior</span></div>
-  </div>
  </div>
 </div></section>
 
@@ -311,7 +306,7 @@ const VIDEOS=D.films, STORIES=D.stories, ALBUMS=D.albums;
 
 const $=id=>document.getElementById(id);
 $('fv').textContent=VIDEOS.length+(VIDEOS.length==1?' vídeo':' vídeos');$('fs').textContent=STORIES.length+' coberturas';$('ff').textContent=ALBUMS.length+' álbuns';
-$('nphotos').textContent=ALBUMS.reduce((n,a)=>n+a.photos.length,0);$('nclients').textContent=new Set([...ALBUMS,...STORIES].map(x=>x.name.split(' · Evento')[0])).size;
+
 
 /* overlays */
 let openOv=null;
