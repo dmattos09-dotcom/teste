@@ -163,7 +163,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
 .avbody{flex:1;display:flex;align-items:center;gap:12px;padding:0 12px;min-height:0}
 .track{flex:1;height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
-.track figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:6px}
+.track figure{flex:0 0 var(--fw,100%);scroll-snap-align:center;margin:0;display:grid;place-items:center;padding:6px}
 .track img{max-height:100%;max-width:100%;object-fit:contain;border-radius:6px;box-shadow:0 18px 40px -24px rgba(0,0,0,.35)}
 .thumbs{display:flex;gap:8px;overflow-x:auto;padding:12px 20px 18px;justify-content:safe center}
 .thumbs button{flex:none;width:64px;height:64px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;opacity:.45;background:var(--chip)}
@@ -210,7 +210,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
   .track figure img{animation:slide auto linear both;animation-timeline:view(inline)}
  }
 }
-@keyframes slide{0%{scale:.84}50%{scale:1}100%{scale:.84}}
+@keyframes slide{0%{transform:perspective(1200px) translateX(-6%) rotateY(-38deg) scale(.82);opacity:.7}50%{transform:none;opacity:1}100%{transform:perspective(1200px) translateX(6%) rotateY(38deg) scale(.82);opacity:.7}}
 /* album open: the cover grows into the viewer */
 ::view-transition-old(alb),::view-transition-new(alb){height:100%;object-fit:cover}
 ::view-transition-group(alb){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
@@ -420,13 +420,17 @@ function openAlbum(a,first){an=a.photos.length;
  io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const im=e.target;io.unobserve(im);fill(im,a.photos[+im.dataset.k])}}),{root:$('track'),rootMargin:'0px 150%'});
  const ims=$('track').querySelectorAll('img');if(first){ims[0].src=first;ims[0].style.viewTransitionName='alb'}ims.forEach((im,k)=>{if(!(first&&k===0))io.observe(im)});
  const R=Math.ceil(a.photos.length/10);$('thumbs').innerHTML=a.photos.map((p,k)=>`<button data-k="${k}" aria-label="Foto ${k+1}" style="background:var(--chip) url(${M(a.sprite)}) ${k%10/9*100}% ${R>1?Math.floor(k/10)/(R-1)*100:0}%/1000% ${R*100}% no-repeat"></button>`).join('');
- show('av');$('track').scrollLeft=0;setA(0)}
+ show('av');requestAnimationFrame(()=>{sizeTrack();goA(0,1)});setA(0)}
 function setA(k){ai=k;$('acnt').textContent=(k+1)+' / '+an;$('aprev').disabled=k===0;$('anext').disabled=k===an-1;
  [...$('thumbs').children].forEach((b,j)=>b.classList.toggle('on',j===k))}
-function goA(k){k=Math.max(0,Math.min(an-1,k));const f=$('track').children[k];f&&$('track').scrollTo({left:f.offsetLeft-$('track').offsetLeft,behavior:'smooth'});setA(k)}
+function goA(k,now){k=Math.max(0,Math.min(an-1,k));const t=$('track'),f=t.children[k];if(f){const fr=f.getBoundingClientRect(),tr=t.getBoundingClientRect();t.scrollBy({left:fr.left+fr.width/2-(tr.left+tr.width/2),behavior:now||matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}setA(k)}
+function sizeTrack(){const t=$('track'),w=t.clientWidth,fw=Math.round(w*(innerWidth<600?.74:.5));t.style.setProperty('--fw',fw+'px');t.style.paddingInline=(w-fw)/2+'px'}
+addEventListener('resize',()=>{if(openOv&&openOv.id==='av'){sizeTrack();goA(ai,1)}});
+function curA(){const t=$('track'),c=t.getBoundingClientRect(),m=c.left+c.width/2;let b=0,d=1e9;[...t.children].forEach((f,j)=>{const r=f.getBoundingClientRect(),x=Math.abs(r.left+r.width/2-m);if(x<d){d=x;b=j}});return b}
 $('aprev').addEventListener('click',()=>goA(ai-1));$('anext').addEventListener('click',()=>goA(ai+1));
+$('track').addEventListener('click',e=>{const f=e.target.closest('figure');if(!f)return;const k=[...$('track').children].indexOf(f);if(k!==ai)goA(k)});
 $('thumbs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)goA(+b.dataset.k)});
-let st;$('track').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const t=$('track');setA(Math.round(t.scrollLeft/t.clientWidth))},80)});
+let st;$('track').addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const t=$('track');setA(curA())},80)});
 
 /* keys */
 document.addEventListener('keydown',e=>{if(!openOv)return;
