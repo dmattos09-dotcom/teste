@@ -155,7 +155,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
 .send .btn{background:#fff;color:#111}
 .send .btn.ghost{background:transparent;color:#fff;border-color:#fff}
 /* album viewer */
-#av{flex-direction:column}
+#av{flex-direction:column;background:var(--bg)}
 .avhead{display:flex;align-items:center;gap:14px;padding:14px 70px 10px 20px}
 .avhead b{font-size:16px}.avhead span{color:var(--mute);font-size:14px}
 .avhead .cnt{margin-left:auto;font-variant-numeric:tabular-nums;opacity:.8;font-size:14px;white-space:nowrap}
@@ -185,6 +185,36 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
  .sframe{height:100%;width:100%;aspect-ratio:auto;border-radius:0}
  #sv{padding:0}
 }
+
+/* ---- interactions ---- */
+/* hero: one load sequence — focus pull on the title, signature written in, aperture opens on the photo */
+@media (prefers-reduced-motion: no-preference){
+ .hero h1 .w{display:inline-block;animation:focuspull 1.1s cubic-bezier(.2,.7,.1,1) backwards}
+ .hero .name{animation:sign 1.3s cubic-bezier(.6,0,.2,1) .55s backwards}
+ .hero .year{animation:fadein .5s ease 1.5s backwards}
+ .cover figure{animation:aperture 1.2s cubic-bezier(.5,0,.1,1) .9s backwards}
+}
+@keyframes focuspull{from{filter:blur(14px);opacity:0;letter-spacing:.12em}to{filter:blur(0);opacity:1;letter-spacing:normal}}
+@keyframes sign{from{clip-path:inset(-40% 100% -40% -10%)}to{clip-path:inset(-40% -10% -40% -10%)}}
+@keyframes aperture{from{clip-path:circle(8% at 50% 50%);scale:1.06}to{clip-path:circle(75% at 50% 50%);scale:1}}
+@keyframes fadein{from{opacity:0}}
+/* header: gains a soft shadow once the page scrolls (decorative, progressive) */
+@supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)){
+ .top{animation:lift auto linear both;animation-timeline:scroll(block root);animation-range:0px 120px}
+}
+@keyframes lift{to{box-shadow:0 10px 30px -18px rgba(0,0,0,.25);border-bottom-color:transparent}}
+/* album viewer: neighbouring photos recede as they leave the centre */
+@media (prefers-reduced-motion: no-preference){
+ @supports ((animation-timeline: view()) and (animation-range: entry)){
+  .track figure img{animation:slide auto linear both;animation-timeline:view(inline)}
+ }
+}
+@keyframes slide{0%{scale:.84}50%{scale:1}100%{scale:.84}}
+/* album open: the cover grows into the viewer */
+::view-transition-old(alb),::view-transition-new(alb){height:100%;object-fit:cover}
+::view-transition-group(alb){animation-duration:.45s;animation-timing-function:cubic-bezier(.3,0,.1,1)}
+@media (prefers-reduced-motion: reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(max-width:600px){.top .wrap{flex-wrap:nowrap;gap:12px;padding:8px 16px}.brand{font-size:24px;white-space:nowrap}.top .btn{padding:9px 14px;font-size:13.5px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -198,7 +228,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
 
 <main>
 <section class="band hero" id="inicio"><div class="wrap">
- <h1 class="disp">Portfólio<span class="name script">Danielle Barbosa</span></h1>
+ <h1 class="disp"><span class="w">Portfólio</span><span class="name script">Danielle Barbosa</span></h1>
  <span class="year">2026</span>
  <div class="cover">
   <div class="side">
@@ -377,13 +407,19 @@ function drawAlbums(){$('chips').innerHTML=cats.map(c=>`<button class="chip" ari
 drawAlbums();
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawAlbums()}});
 let ai=0,an=0,io=null;
-$('agrid').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=ALBUMS[+b.dataset.a];an=a.photos.length;
+$('agrid').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=ALBUMS[+b.dataset.a];
+ const cov=b.querySelector('.stack img');
+ if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){openAlbum(a);return}
+ crop(a.photos[0]).then(u=>{cov.style.viewTransitionName='alb';
+  const t=document.startViewTransition(()=>{cov.style.viewTransitionName='';openAlbum(a,u)});
+  t.finished.finally(()=>{const f=$('track').querySelector('img');f&&(f.style.viewTransitionName='')})}).catch(()=>openAlbum(a))});
+function openAlbum(a,first){an=a.photos.length;
  $('aname').textContent=a.name;$('aplace').textContent=a.desc||a.place;
  $('track').innerHTML=a.photos.map((p,k)=>`<figure><img data-k="${k}" alt="${esc(a.name)}, foto ${k+1}"></figure>`).join('');
  io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const im=e.target;io.unobserve(im);fill(im,a.photos[+im.dataset.k])}}),{root:$('track'),rootMargin:'0px 150%'});
- $('track').querySelectorAll('img').forEach(im=>io.observe(im));
+ const ims=$('track').querySelectorAll('img');if(first){ims[0].src=first;ims[0].style.viewTransitionName='alb'}ims.forEach((im,k)=>{if(!(first&&k===0))io.observe(im)});
  const R=Math.ceil(a.photos.length/10);$('thumbs').innerHTML=a.photos.map((p,k)=>`<button data-k="${k}" aria-label="Foto ${k+1}" style="background:var(--chip) url(${M(a.sprite)}) ${k%10/9*100}% ${R>1?Math.floor(k/10)/(R-1)*100:0}%/1000% ${R*100}% no-repeat"></button>`).join('');
- show('av');$('track').scrollLeft=0;setA(0)});
+ show('av');$('track').scrollLeft=0;setA(0)}
 function setA(k){ai=k;$('acnt').textContent=(k+1)+' / '+an;$('aprev').disabled=k===0;$('anext').disabled=k===an-1;
  [...$('thumbs').children].forEach((b,j)=>b.classList.toggle('on',j===k))}
 function goA(k){k=Math.max(0,Math.min(an-1,k));const f=$('track').children[k];f&&$('track').scrollTo({left:f.offsetLeft-$('track').offsetLeft,behavior:'smooth'});setA(k)}
