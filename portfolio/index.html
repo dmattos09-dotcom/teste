@@ -230,6 +230,45 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
 @media (prefers-reduced-motion: reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media(max-width:600px){.top .wrap{flex-wrap:nowrap;gap:12px;padding:8px 16px}.brand{font-size:24px;white-space:nowrap}.top .btn{padding:9px 14px;font-size:13.5px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gwrap{position:relative;margin:22px 0 18px;max-width:560px}
+.gwrap::before{content:"";position:absolute;inset:-18px 10% -18px 4%;background:radial-gradient(closest-side,#f9ce3455,transparent),radial-gradient(closest-side at 70% 60%,#ee2a7b33,transparent);filter:blur(18px);z-index:-1}
+.gpill{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(255,255,255,.62);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border:1px solid rgba(21,21,21,.09);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 12px 32px -16px rgba(0,0,0,.28);transition:box-shadow .25s,border-color .25s}
+.gpill:focus-within{border-color:var(--ink);box-shadow:inset 0 1px 0 #fff,0 14px 36px -14px rgba(0,0,0,.32)}
+.gpill .mic{flex:0 0 10px;height:10px;border-radius:50%;background:#ee2a7b;box-shadow:0 0 0 0 #ee2a7b66}
+.gpill.live .mic{animation:mic 1.4s ease-out infinite}
+@keyframes mic{to{box-shadow:0 0 0 10px #ee2a7b00}}
+.gfield{position:relative;flex:1;min-width:0;height:28px}
+.gfield input{position:absolute;inset:0;width:100%;border:0;background:none;font:inherit;font-size:15.5px;color:var(--ink);outline:none}
+.gtype{position:absolute;inset:0;display:flex;align-items:center;font-size:15.5px;color:var(--mute);white-space:nowrap;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.gtype .w{display:inline-block;white-space:pre;flex:none}.gtype.over{justify-content:flex-end;mask-image:linear-gradient(90deg,transparent,#000 15%)}
+.gtype .w.new{animation:word .32s ease-out}
+@keyframes word{from{opacity:0;filter:blur(4px);transform:translateY(3px)}}
+.gtype::after{flex:none;content:"";width:1.5px;height:18px;margin-left:2px;background:var(--ink);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.gfield.typed .gtype{display:none}
+.gpill button{flex:0 0 42px;height:42px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:19px;line-height:1;cursor:pointer;transition:transform .2s}
+.gpill button:hover{transform:scale(1.06)}
+.gpill button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ghint{font-size:13px;color:var(--mute);margin:8px 0 0 18px}
+@media (prefers-reduced-motion:reduce){.gpill.live .mic,.gtype .w.new,.gtype::after{animation:none}}
+
+/* gradient transition: buttons sweep into the story-ring gradient */
+main .btn:not(.ghost),.top .btn{background:linear-gradient(100deg,#f9ce34 0%,#ee2a7b 22%,#6228d7 40%,var(--ink) 58%);background-size:280% 100%;background-position:100% 0;transition:background-position .7s cubic-bezier(.2,.7,.2,1)}
+main .btn:not(.ghost):hover,.top .btn:hover,main .btn:not(.ghost):focus-visible{background-position:0 0}
+/* card flock tumble: covers fly in together when a category is chosen */
+@keyframes tumble{from{transform:translate(var(--dx,0),-70px) rotate(var(--r,0deg)) scale(.55);opacity:0}60%{opacity:1}}
+/* wipe transitions: films and polaroids are revealed by a wipe as they scroll in */
+@keyframes wipe-x{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes wipe-y{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@media (prefers-reduced-motion: no-preference){
+ .agrid.flock .album .stack{animation:tumble .75s cubic-bezier(.2,.85,.25,1) both;animation-delay:calc(var(--i,0)*70ms)}
+ @supports ((animation-timeline: view()) and (animation-range: entry)){
+  .vcard{animation:wipe-x linear both;animation-timeline:view();animation-range:entry 5% cover 35%}
+  .polaroid{animation:wipe-y linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
+ }
+}
 </style>
 </head>
 <body>
@@ -310,6 +349,15 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);font-size:13p
  <div>
   <h2 class="disp">Vamos registrar o seu evento?</h2>
   <p class="lead">Me chama no WhatsApp e conta a data e o tipo de evento. Respondo com disponibilidade e orçamento, sem compromisso.</p>
+  <div class="gwrap">
+   <form class="gpill" id="gpill" action="https://wa.me/5511974336079" target="_blank">
+    <span class="mic" aria-hidden="true"></span>
+    <label class="sr" for="gmsg">Sua mensagem para a Dani</label>
+    <div class="gfield" id="gfield"><input id="gmsg" autocomplete="off" enterkeyhint="send"><span class="gtype" id="gtype" aria-hidden="true"></span></div>
+    <button type="submit" aria-label="Enviar mensagem no WhatsApp">↑</button>
+   </form>
+   <p class="ghint">Escreva a sua mensagem ou envie a sugestão. Abre direto no WhatsApp.</p>
+  </div>
   <div class="links">
    <a class="btn" href="https://wa.me/5511974336079" target="_blank" rel="noopener">WhatsApp · (11) 97433-6079</a>
    <a class="btn ghost" href="https://www.instagram.com/danibarbosarec/" target="_blank" rel="noopener">@danibarbosarec</a>
@@ -427,7 +475,7 @@ function cGo(k){const g=$('agrid'),el=cAlbums()[k];if(!el)return;const q=el.getB
 $('cprev').addEventListener('click',()=>cGo(cCur()-1));$('cnext').addEventListener('click',()=>cGo(cCur()+1));
 $('agrid').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();cGo(cCur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();cGo(cCur()-1)}});
 let cst;$('agrid').addEventListener('scroll',()=>{clearTimeout(cst);cst=setTimeout(cSet,60)});addEventListener('resize',cSet);cSet();
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawAlbums();$('agrid').scrollLeft=0;cSet()}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;drawAlbums();const g=$('agrid');g.scrollLeft=0;cSet();g.classList.remove('flock');cAlbums().forEach((a,i)=>{a.style.setProperty('--i',Math.min(i,6));a.style.setProperty('--dx',((i%3)-1)*40+'px');a.style.setProperty('--r',(i%2?14:-12)+'deg')});void g.offsetWidth;g.classList.add('flock')}});
 let ai=0,an=0,io=null;
 $('agrid').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const k=cAlbums().indexOf(b);if(k!==cCur()){cGo(k);return}const a=ALBUMS[+b.dataset.a];
  const cov=b.querySelector('.stack img');
@@ -458,6 +506,19 @@ document.addEventListener('keydown',e=>{if(!openOv)return;
  if(e.key==='Escape')hide();
  else if(openOv.id==='sv'){if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')prev()}
  else if(openOv.id==='av'){if(e.key==='ArrowRight')goA(ai+1);if(e.key==='ArrowLeft')goA(ai-1)}});
+
+/* glass pill: dictation-style typing */
+(()=>{const f=$('gpill'),inp=$('gmsg'),fld=$('gfield'),out=$('gtype');if(!f)return;
+const M=['Oi Dani! Quero um orçamento para um evento corporativo em Alphaville.','Oi Dani! Vou fazer um aniversário em março, você tem a data livre?','Oi Dani! Preciso de stories ao vivo para um lançamento de marca.','Oi Dani! Quero um aftermovie do meu casamento.'];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let m=0,cur=M[0],t,seen=false;
+const paint=(ws,anim)=>{out.innerHTML=ws.map((w,i)=>`<span class="w${anim&&i===ws.length-1?' new':''}">${w}${i<ws.length-1?' ':''}</span>`).join('');out.classList.remove('over');out.classList.toggle('over',out.scrollWidth>out.clientWidth+1)};
+const run=()=>{if(inp.value)return;cur=M[m];const ws=cur.split(' ');let i=0;f.classList.add('live');
+ const step=()=>{if(inp.value)return;paint(ws.slice(0,++i),1);if(i<ws.length)t=setTimeout(step,110+Math.random()*170);else{f.classList.remove('live');t=setTimeout(()=>{m=(m+1)%M.length;paint([],0);t=setTimeout(run,450)},2600)}};step()};
+if(still)paint(M[0].split(' '),0);
+else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!seen){seen=true;run();o.disconnect()}},{threshold:.6}).observe(f);
+inp.addEventListener('input',()=>{fld.classList.toggle('typed',!!inp.value);if(inp.value){clearTimeout(t);f.classList.remove('live')}else if(!still){clearTimeout(t);paint([],0);t=setTimeout(run,600)}});
+f.addEventListener('submit',e=>{e.preventDefault();const txt=inp.value.trim()||cur;open('https://wa.me/5511974336079?text='+encodeURIComponent(txt),'_blank','noopener')});
+})();
 }
 </script>
 </body>
